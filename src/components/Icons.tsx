@@ -15,20 +15,17 @@ function base(props: IconProps) {
   };
 }
 
-export function LogoMark(props: IconProps) {
+export function LogoMark({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" {...props}>
-      <defs>
-        <linearGradient id="mark" x1="4" y1="3" x2="28" y2="29">
-          <stop stopColor="#0A84FF" />
-          <stop offset="0.52" stopColor="#BF5AF2" />
-          <stop offset="1" stopColor="#FF9F0A" />
-        </linearGradient>
-      </defs>
-      <rect width="32" height="32" rx="9" className="fill-black/90 dark:fill-white/10" />
-      <circle cx="16" cy="16" r="8.2" fill="none" stroke="url(#mark)" strokeWidth="2.6" />
-      <circle cx="16" cy="16" r="2.7" fill="url(#mark)" />
-    </svg>
+    <img
+      src="/logo.png"
+      alt=""
+      width={32}
+      height={32}
+      draggable={false}
+      aria-hidden="true"
+      className={`rounded-[9px] object-cover shadow-[0_0_0_1px_rgba(0,0,0,0.08)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.12)] ${className}`}
+    />
   );
 }
 
