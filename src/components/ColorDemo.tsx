@@ -26,7 +26,7 @@ const apps: { exe: string; preset: PresetId; label: "explorer" | "game" | "reade
 ];
 
 export function ColorDemo() {
-  const { lang, t } = usePreferences();
+  const { t } = usePreferences();
   const [adjustments, setAdjustments] = useState<Adjustments>(PRESETS.default);
   const [appExe, setAppExe] = useState("explorer.exe");
   const [holding, setHolding] = useState(false);
@@ -147,7 +147,7 @@ export function ColorDemo() {
               <div className="space-y-3.5">
                 <SliderField
                   label={t.demo.sliders.brightness}
-                  valueLabel={formatDecimal(adjustments.brightness, lang, 2)}
+                  valueLabel={formatDecimal(adjustments.brightness, 2)}
                   {...LIMITS.brightness}
                   value={adjustments.brightness}
                   accent="#ffd60a"
@@ -155,7 +155,7 @@ export function ColorDemo() {
                 />
                 <SliderField
                   label={t.demo.sliders.contrast}
-                  valueLabel={formatDecimal(adjustments.contrast, lang, 2)}
+                  valueLabel={formatDecimal(adjustments.contrast, 2)}
                   {...LIMITS.contrast}
                   value={adjustments.contrast}
                   accent="#8e8e93"
@@ -163,7 +163,7 @@ export function ColorDemo() {
                 />
                 <SliderField
                   label={t.demo.sliders.gamma}
-                  valueLabel={formatDecimal(adjustments.gamma, lang, 2)}
+                  valueLabel={formatDecimal(adjustments.gamma, 2)}
                   {...LIMITS.gamma}
                   value={adjustments.gamma}
                   accent="#0a84ff"
@@ -171,7 +171,7 @@ export function ColorDemo() {
                 />
                 <SliderField
                   label={t.demo.sliders.temperature}
-                  valueLabel={formatKelvin(adjustments.temperature, lang)}
+                  valueLabel={formatKelvin(adjustments.temperature)}
                   {...LIMITS.temperature}
                   value={adjustments.temperature}
                   accent="#ff9f0a"

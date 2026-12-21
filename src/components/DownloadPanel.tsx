@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { IconDownload } from "./Icons.tsx";
 import { formatMegabytes, formatReleaseDate } from "../lib/format.ts";
 import { LATEST_PAGE, RELEASES_PAGE, type ReleaseFailure } from "../lib/release.ts";
@@ -13,29 +12,17 @@ function fallbackCopy(reason: ReleaseFailure, t: ReturnType<typeof usePreference
 }
 
 export function DownloadPanel({ release, align = "center" }: { release: ReleaseView; align?: "center" | "start" }) {
-  const { lang, t } = usePreferences();
-  const [copied, setCopied] = useState(false);
+  const { t } = usePreferences();
   const ready = release.status === "ready";
   const href = ready ? release.release.exe.url : LATEST_PAGE;
-  const published = ready && release.release.publishedAt ? formatReleaseDate(release.release.publishedAt, lang) : null;
-
-  const copyDigest = async () => {
-    if (!ready || !release.release.exe.digest) return;
-    try {
-      await navigator.clipboard.writeText(release.release.exe.digest);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      setCopied(false);
-    }
-  };
+  const published = ready && release.release.publishedAt ? formatReleaseDate(release.release.publishedAt) : null;
 
   return (
     <div className={align === "center" ? "mx-auto max-w-xl text-center" : "max-w-xl text-left"}>
       <div className={`flex flex-wrap items-center gap-x-5 gap-y-3 ${align === "center" ? "justify-center" : ""}`}>
         <a
           href={href}
-          className={primaryButton}
+          className={`${primaryButton} w-full sm:w-auto`}
           {...(ready ? {} : { target: "_blank", rel: "noreferrer noopener" })}
         >
           <IconDownload className="size-[18px]" />
@@ -47,7 +34,7 @@ export function DownloadPanel({ release, align = "center" }: { release: ReleaseV
               {t.download.msi}
               <span className="font-normal text-[#3a3a3c] dark:text-white/60">
                 {" "}
-                · {formatMegabytes(release.release.msi.size, lang)}
+                · {formatMegabytes(release.release.msi.size)}
               </span>
             </a>
           )}
@@ -73,7 +60,7 @@ export function DownloadPanel({ release, align = "center" }: { release: ReleaseV
         {ready && (
           <dl className={`flex flex-wrap gap-2 ${align === "center" ? "justify-center" : ""}`}>
             <Chip label={t.download.version} value={release.release.version} />
-            <Chip label={t.download.size} value={formatMegabytes(release.release.exe.size, lang)} />
+            <Chip label={t.download.size} value={formatMegabytes(release.release.exe.size)} />
             {published && <Chip label={t.download.published} value={published} />}
           </dl>
         )}
@@ -83,28 +70,10 @@ export function DownloadPanel({ release, align = "center" }: { release: ReleaseV
       </div>
 
       {ready && (
-        <p className={`mt-3 break-all font-mono text-xs text-[#3a3a3c] dark:text-white/55 ${align === "center" ? "" : ""}`}>
+        <p className="mt-3 break-all font-mono text-xs text-[#3a3a3c] dark:text-white/55">
           <span className="font-sans">{t.download.file}: </span>
           {release.release.exe.name}
         </p>
-      )}
-
-      {ready && release.release.exe.digest && (
-        <div className={`mt-3 ${align === "center" ? "mx-auto max-w-lg" : ""}`}>
-          <div className="flex items-start justify-between gap-3 rounded-2xl border border-black/10 bg-black/[0.03] px-3 py-2 text-left dark:border-white/10 dark:bg-white/[0.04]">
-            <p className="min-w-0 break-all font-mono text-[11px] leading-relaxed text-[#3a3a3c] dark:text-white/60">
-              <span className="font-sans font-medium text-[#1d1d1f] dark:text-white/80">{t.download.sha} </span>
-              {release.release.exe.digest}
-            </p>
-            <button
-              type="button"
-              onClick={() => void copyDigest()}
-              className="shrink-0 rounded-full px-2 py-1 text-xs font-medium text-[#0040dd] hover:bg-black/5 dark:text-[#0a84ff] dark:hover:bg-white/10"
-            >
-              {copied ? t.download.copied : t.download.copySha}
-            </button>
-          </div>
-        </div>
       )}
 
       <p

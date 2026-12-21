@@ -1,5 +1,3 @@
-import type { Lang } from "./lib/lang.ts";
-
 export type Hotkey = { keys: string; action: string };
 
 export type FeatureCopy = {
@@ -18,7 +16,6 @@ export type Copy = {
     features: string;
     download: string;
     github: string;
-    language: string;
     themeToLight: string;
     themeToDark: string;
     home: string;
@@ -35,9 +32,6 @@ export type Copy = {
     size: string;
     published: string;
     file: string;
-    sha: string;
-    copySha: string;
-    copied: string;
     fallbackRate: string;
     fallbackUnreachable: string;
     fallbackMissing: string;
@@ -72,203 +66,28 @@ export type Copy = {
   boundary: string;
 };
 
-const es: Copy = {
+export const copy: Copy = {
   meta: {
-    title: "ChromaShift — Cada aplicación, su propio color",
+    title: "ChromaShift — Per-monitor color control for Windows",
     description:
-      "ChromaShift aplica perfiles de color por aplicación en Windows: brillo, contraste, gamma, temperatura y vibrance de la GPU. Descarga el instalador.",
+      "A native Windows color utility with independent monitor profiles, live gamma-ramp previews, GPU vibrance, app rules, day/night schedules, and a safety revert.",
   },
   nav: {
-    demo: "Demo",
-    features: "Funciones",
-    download: "Descargar",
-    github: "GitHub",
-    language: "Idioma",
-    themeToLight: "Cambiar a modo claro",
-    themeToDark: "Cambiar a modo oscuro",
-    home: "Inicio",
-    skip: "Saltar al contenido",
-  },
-  hero: {
-    kicker: "Aplicación nativa para Windows",
-    titleLead: "Cada aplicación,",
-    titleAccent: "su propio color.",
-    subtitle:
-      "ChromaShift ajusta el brillo, el contraste, la gamma, la temperatura de color y la vibrance de la GPU en cuanto cambias de ventana. Atajos globales, controles en la bandeja y actualizaciones desde GitHub Releases.",
-  },
-  download: {
-    cta: "Descargar para Windows",
-    ctaFallback: "Abrir la última versión",
-    loading: "Buscando la última versión…",
-    msi: "Instalador MSI",
-    allReleases: "Todas las versiones",
-    version: "Versión",
-    size: "Tamaño",
-    published: "Publicada",
-    file: "Archivo",
-    sha: "SHA-256",
-    copySha: "Copiar SHA-256",
-    copied: "Copiado",
-    fallbackRate:
-      "GitHub está limitando las consultas ahora mismo. El botón abre la página de la última versión.",
-    fallbackUnreachable:
-      "No se pudo consultar GitHub en este momento. El botón abre la página de la última versión.",
-    fallbackMissing:
-      "La última versión no incluye un instalador .exe. El botón abre la página de versiones.",
-    note: "Windows 10 y 11, 64 bits. El instalador de código abierto no lleva una firma de pago: si SmartScreen muestra una advertencia, elige Más información → Ejecutar de todas formas.",
-  },
-  demo: {
-    eyebrow: "Vista previa en vivo",
-    title: "Mueve el color y míralo cambiar.",
-    body: "Los deslizadores siguen la curva de ChromaShift: brillo, contraste, gamma y temperatura en la rampa, y la vibrance como saturación de la GPU. Elige una app de ejemplo o ajusta a mano.",
-    foreground: "Aplicación en primer plano",
-    live: "En primer plano",
-    reset: "Restablecer",
-    hold: "Mantén pulsado para ver el original",
-    holding: "Mostrando el original",
-    disclaimer:
-      "Es una simulación en el navegador. En Windows, ChromaShift envía esta curva al monitor con rampas gamma y aplica la vibrance en la GPU de NVIDIA o AMD.",
-    curve: "Curva de la rampa",
-    scene: "Escritorio de ejemplo con un paisaje y una tarjeta de color",
-    sliders: {
-      brightness: "Brillo",
-      contrast: "Contraste",
-      gamma: "Gamma",
-      temperature: "Temperatura de color",
-      vibrance: "Saturación / Vibrance",
-    },
-    apps: {
-      explorer: "Escritorio",
-      game: "Juego",
-      reader: "Lectura",
-      player: "Cine",
-    },
-    presets: {
-      default: "Predeterminado",
-      gaming: "Gaming / FPS",
-      night: "Noche / Lectura",
-      cinema: "Cine",
-      custom: "Personalizado",
-    },
-  },
-  features: {
-    eyebrow: "Qué hace",
-    title: "El color cambia contigo de ventana.",
-    intro:
-      "No es un filtro dibujado encima del juego. ChromaShift cambia la señal del monitor y la saturación de la GPU, y recuerda qué perfil corresponde a cada programa.",
-    items: [
-      {
-        id: "apps",
-        eyebrow: "Por aplicación",
-        title: "Configura colores solo para una app específica",
-        body: "Asocia un ejecutable, por nombre o por ruta completa, a un perfil con nombre. Cuando esa ventana pasa a primer plano, entra su color. Lo que no tenga regla usa el perfil predeterminado.",
-        points: [
-          "Reglas como game.exe o la ruta completa del programa.",
-          "Perfiles de serie: Predeterminado, Gaming / FPS, Noche / Lectura y Cine.",
-          "Puedes pausar el cambio automático sin cerrar la app.",
-        ],
-      },
-      {
-        id: "gpu",
-        eyebrow: "Pantalla y GPU",
-        title: "Vibrance de NVIDIA y AMD, más rampas gamma",
-        body: "La saturación digital se aplica en la tarjeta. El brillo, el contraste, la gamma y la temperatura viajan por la rampa gamma de Windows en cada monitor conectado.",
-        points: [
-          "NVIDIA NVAPI, cargando nvapi64.dll al vuelo.",
-          "AMD ADL, cargando atiadlxx.dll al vuelo.",
-          "Gamma global o separada por canal rojo, verde y azul.",
-        ],
-      },
-      {
-        id: "hotkeys",
-        eyebrow: "Siempre a mano",
-        title: "Atajos globales y bandeja del sistema",
-        body: "Los atajos funcionan aunque ChromaShift no esté enfocado. La ventana puede ocultarse en la bandeja al cerrarse, y al salir puede devolver el color original.",
-        points: ["Una sola instancia: abrirlo de nuevo enfoca la ventana que ya existe."],
-        hotkeys: [
-          { keys: "Ctrl+Alt+0", action: "Perfil predeterminado" },
-          { keys: "Ctrl+Alt+1", action: "Gaming / FPS" },
-          { keys: "Ctrl+Alt+2", action: "Noche / Lectura" },
-          { keys: "Ctrl+Alt+3", action: "Cine" },
-          { keys: "Ctrl+Alt+P", action: "Pausar o reanudar" },
-        ],
-      },
-      {
-        id: "engine",
-        eyebrow: "Motor",
-        title: "Nativo, ligero, en Rust y Tauri",
-        body: "La interfaz está en React y el sistema de color en Rust, empaquetados con Tauri v2. Arranca rápido, se queda en la bandeja y guarda la configuración en un JSON local.",
-        points: [
-          "Inicio con Windows, si lo activas.",
-          "Restaura gamma y vibrance al salir, si lo activas.",
-          "Busca versiones nuevas al abrir y desde Ajustes.",
-        ],
-      },
-      {
-        id: "source",
-        eyebrow: "Código abierto",
-        title: "El código está en GitHub",
-        body: "Puedes leer cómo se calcula la curva, cómo se elige el perfil de la ventana activa y cómo se publican los instaladores. Las versiones viven en GitHub Releases.",
-        points: [
-          "Instalador NSIS .exe y paquete MSI en cada versión.",
-          "Hecho para Windows 10 y 11 de 64 bits.",
-        ],
-      },
-    ],
-  },
-  steps: {
-    eyebrow: "Instalación",
-    title: "Tres pasos y ya está en la bandeja.",
-    items: [
-      {
-        title: "Descarga el .exe",
-        body: "El instalador NSIS crea los accesos del menú Inicio y del escritorio para tu usuario.",
-      },
-      {
-        title: "Asigna un perfil",
-        body: "Ajusta el color y enlázalo al ejecutable de la app donde lo quieres.",
-      },
-      {
-        title: "Cambia de ventana",
-        body: "El perfil entra solo. Si lo prefieres, llámalo con un atajo.",
-      },
-    ],
-  },
-  band: {
-    title: "Listo para instalar en Windows.",
-    body: "El botón principal descarga el instalador NSIS de la última versión. El MSI está al lado, por si lo prefieres.",
-  },
-  footer: {
-    source: "Código fuente",
-    disclaimer:
-      "ChromaShift es un proyecto de código abierto independiente. NVIDIA, AMD y Windows son marcas de sus respectivos titulares.",
-  },
-  boundary: "La vista previa no se pudo mostrar. La descarga de abajo sigue disponible.",
-};
-
-const en: Copy = {
-  meta: {
-    title: "ChromaShift — Every app, its own color",
-    description:
-      "ChromaShift applies per-application color profiles on Windows: brightness, contrast, gamma, color temperature, and GPU vibrance. Download the installer.",
-  },
-  nav: {
-    demo: "Demo",
+    demo: "Live preview",
     features: "Features",
     download: "Download",
     github: "GitHub",
-    language: "Language",
     themeToLight: "Switch to light mode",
     themeToDark: "Switch to dark mode",
     home: "Home",
     skip: "Skip to content",
   },
   hero: {
-    kicker: "Native app for Windows",
-    titleLead: "Every application,",
-    titleAccent: "its own color.",
+    kicker: "Native color control for Windows",
+    titleLead: "Color control,",
+    titleAccent: "monitor by monitor.",
     subtitle:
-      "ChromaShift sets brightness, contrast, gamma, color temperature, and GPU vibrance the moment you switch windows. Global hotkeys, system tray controls, and updates from GitHub Releases.",
+      "ChromaShift is a native Windows utility for tuning each display independently. Adjust brightness, contrast, gamma, warmth, RGB gain, and GPU vibrance; preview changes, save profiles, and automate looks by app or time of day.",
   },
   download: {
     cta: "Download for Windows",
@@ -280,33 +99,31 @@ const en: Copy = {
     size: "Size",
     published: "Published",
     file: "File",
-    sha: "SHA-256",
-    copySha: "Copy SHA-256",
-    copied: "Copied",
     fallbackRate: "GitHub is rate-limiting requests right now. The button opens the latest release page.",
     fallbackUnreachable: "GitHub could not be reached just now. The button opens the latest release page.",
-    fallbackMissing: "The latest release has no .exe installer. The button opens the releases page.",
-    note: "Windows 10 and 11, 64-bit. This open-source installer is not signed with a paid certificate. If SmartScreen appears, choose More info, then Run anyway. On Spanish Windows those buttons read Más información → Ejecutar de todas formas.",
+    fallbackMissing: "The latest release has no Windows installer. The button opens the releases page.",
+    note: "For 64-bit Windows 10 and 11. The per-user installer adds Start Menu and desktop shortcuts; no separate runtime is required.",
   },
   demo: {
-    eyebrow: "Live preview",
-    title: "Move the color and watch it shift.",
-    body: "The sliders follow ChromaShift’s curve: brightness, contrast, gamma, and temperature on the ramp, with vibrance as GPU saturation. Pick a sample app or drag a slider.",
-    foreground: "Foreground application",
-    live: "Foreground",
+    eyebrow: "Interactive browser preview",
+    title: "Shape a look. See it before you keep it.",
+    body:
+      "Try a sample profile and adjust the controls to see how ChromaShift’s color curve responds. The Windows app can preview changes on a selected display before you confirm them.",
+    foreground: "Sample app",
+    live: "Preview",
     reset: "Reset",
     hold: "Hold to see the original",
     holding: "Showing the original",
     disclaimer:
-      "This is a browser simulation. On Windows, ChromaShift sends this curve to the display through gamma ramps and applies vibrance on an NVIDIA or AMD GPU.",
-    curve: "Ramp curve",
-    scene: "Sample desktop with a landscape and a color card",
+      "This is an illustrative browser simulation, not a live display adjustment. The Windows app writes color changes to your selected monitor and lets you confirm or discard them.",
+    curve: "RGB transfer curve",
+    scene: "Illustrative desktop preview with a landscape and color controls",
     sliders: {
       brightness: "Brightness",
       contrast: "Contrast",
       gamma: "Gamma",
       temperature: "Color temperature",
-      vibrance: "Saturation / Vibrance",
+      vibrance: "GPU vibrance",
     },
     apps: {
       explorer: "Desktop",
@@ -323,95 +140,107 @@ const en: Copy = {
     },
   },
   features: {
-    eyebrow: "What it does",
-    title: "Color follows you from window to window.",
+    eyebrow: "Built for real displays",
+    title: "More than a filter over the screen.",
     intro:
-      "This is not a filter drawn on top of a game. ChromaShift changes the display signal and the GPU saturation, and it remembers which profile belongs to each program.",
+      "ChromaShift is a native monitor color utility. It builds per-channel lookup tables, applies them through Windows display APIs, and keeps profiles and automation in one lightweight desktop app.",
     items: [
       {
         id: "apps",
-        eyebrow: "Per application",
-        title: "Set colors for one specific app",
-        body: "Bind an executable, by file name or full path, to a named profile. When that window comes to the foreground, its color comes with it. Anything without a rule uses the default profile.",
+        eyebrow: "Per-monitor control",
+        title: "Give every display its own color profile",
+        body:
+          "Tune connected monitors independently instead of forcing one look across the whole setup. Brightness, contrast, gamma, warmth, RGB channel gain, and vibrance are available in the profile controls.",
         points: [
-          "Rules such as game.exe, or the program’s full path.",
-          "Built-in profiles: Default, Gaming / FPS, Night / Reading, and Cinema.",
-          "Pause automatic switching without quitting the app.",
+          "Assign and save a separate profile for each display.",
+          "Adjust overall or per-channel gamma, plus red, green, and blue gain.",
+          "The live RGB curve preview uses the same lookup-table math as the color engine.",
         ],
       },
       {
         id: "gpu",
-        eyebrow: "Display and GPU",
-        title: "NVIDIA and AMD vibrance, plus gamma ramps",
-        body: "Digital vibrance runs on the graphics card. Brightness, contrast, gamma, and temperature travel through the Windows gamma ramp on every connected display.",
+        eyebrow: "Windows color pipeline",
+        title: "Native gamma ramps with an HDR-aware fallback",
+        body:
+          "On Windows, ChromaShift reads and writes display gamma ramps with Win32 APIs. When Windows 11 ACM or HDR prevents a gamma-ramp change, it can fall back to the Magnification API.",
         points: [
-          "NVIDIA NVAPI, loaded at runtime from nvapi64.dll.",
-          "AMD ADL, loaded at runtime from atiadlxx.dll.",
-          "One gamma curve, or separate red, green, and blue curves.",
+          "Builds a 256-entry curve for each red, green, and blue channel.",
+          "NVIDIA NVAPI and AMD ADL are loaded at runtime for GPU vibrance.",
+          "Non-Windows builds use mock displays for UI work and tests; hardware color changes require Windows.",
         ],
       },
       {
         id: "hotkeys",
-        eyebrow: "Always within reach",
-        title: "Global hotkeys and a system tray",
-        body: "Shortcuts work even when ChromaShift is not focused. Closing the window can leave it in the tray, and quitting can restore the original color.",
-        points: ["A single instance: opening it again focuses the window that is already running."],
+        eyebrow: "Automation",
+        title: "Switch by app, schedule, or shortcut",
+        body:
+          "Bind an executable name or full path to a saved profile—or store custom adjustments in that app’s rule. An optional day/night schedule can select profiles by time and target specific displays.",
+        points: [
+          "Rules apply only while the matching app is in the foreground; other apps use the desktop default.",
+          "Choose the day and night profiles and times, including schedules that cross midnight.",
+          "The system tray and global shortcuts keep profile switching close at hand.",
+        ],
         hotkeys: [
-          { keys: "Ctrl+Alt+0", action: "Default profile" },
-          { keys: "Ctrl+Alt+1", action: "Gaming / FPS" },
-          { keys: "Ctrl+Alt+2", action: "Night / Reading" },
-          { keys: "Ctrl+Alt+3", action: "Cinema" },
-          { keys: "Ctrl+Alt+P", action: "Pause or resume" },
+          { keys: "Ctrl+Alt+0", action: "Restore the default color" },
+          { keys: "Ctrl+Alt+1", action: "Activate Gaming / FPS" },
+          { keys: "Ctrl+Alt+2", action: "Activate Night / Reading" },
+          { keys: "Ctrl+Alt+3", action: "Activate Cinema" },
+          { keys: "Ctrl+Alt+P", action: "Toggle color bypass" },
         ],
       },
       {
         id: "engine",
-        eyebrow: "Engine",
-        title: "Native and light, in Rust and Tauri",
-        body: "The interface is React and the color system is Rust, packaged with Tauri v2. It starts quickly, lives in the tray, and stores settings in a local JSON file.",
+        eyebrow: "Native desktop app",
+        title: "A single Rust application, rendered with GPUI",
+        body:
+          "The current project is a pure Rust desktop app using GPUI—not the older Tauri, React, or WebView build. Settings are stored as JSON in your Windows app-data folder.",
         points: [
-          "Start with Windows, if you turn that on.",
-          "Restore gamma and vibrance on exit, if you turn that on.",
-          "Check for new versions at launch and from Settings.",
+          "No bundled browser or separate JavaScript runtime.",
+          "Optional launch with Windows and restore of the original color on exit.",
+          "System-tray controls, global hotkeys, and update checks through GitHub Releases.",
         ],
       },
       {
         id: "source",
-        eyebrow: "Open source",
-        title: "The code is on GitHub",
-        body: "Read how the curve is calculated, how the foreground window picks a profile, and how the installers are published. Releases live on GitHub Releases.",
-        points: ["An NSIS .exe installer and an MSI package with every release.", "Built for 64-bit Windows 10 and 11."],
+        eyebrow: "Safety and profiles",
+        title: "Experiment, preview, and roll back with confidence",
+        body:
+          "Start with a built-in look or create your own. Draft changes preview on the display before you keep them; discard restores the previous color, and extreme settings trigger a 15-second keep-or-revert countdown.",
+        points: [
+          "Default, Gaming / FPS, Night / Reading, and Cinema presets, plus custom profiles.",
+          "Undo and redo edits; import or export profiles, monitor assignments, app rules, and schedules as JSON.",
+          "Use the emergency reset to return displays to a neutral color.",
+        ],
       },
     ],
   },
   steps: {
-    eyebrow: "Install",
-    title: "Three steps, then it sits in the tray.",
+    eyebrow: "Getting started",
+    title: "From first adjustment to an automatic setup.",
     items: [
       {
-        title: "Download the .exe",
-        body: "The NSIS installer adds Start menu and desktop shortcuts for your user account.",
+        title: "Choose a display",
+        body: "Select the monitor you want to tune, then adjust brightness, gamma, warmth, RGB gain, and vibrance.",
       },
       {
-        title: "Assign a profile",
-        body: "Shape the color and bind it to the executable of the app you want it on.",
+        title: "Preview and save",
+        body: "Try a built-in preset or build a custom profile. Confirm the preview to keep it, or discard it to restore the previous color.",
       },
       {
-        title: "Switch windows",
-        body: "The profile comes in on its own. Or call it with a shortcut.",
+        title: "Automate your profiles",
+        body: "Bind profiles to apps, set a day/night schedule, use global hotkeys, or switch them from the system tray.",
       },
     ],
   },
   band: {
-    title: "Ready to install on Windows.",
-    body: "The primary button downloads the NSIS installer from the latest release. The MSI is beside it if you prefer that package.",
+    title: "Take control of your display color.",
+    body:
+      "Download the latest 64-bit Windows installer. Release notes and previous builds are available on GitHub.",
   },
   footer: {
-    source: "Source code",
+    source: "Source code and releases",
     disclaimer:
-      "ChromaShift is an independent open-source project. NVIDIA, AMD, and Windows are trademarks of their respective owners.",
+      "ChromaShift is an independent Windows utility. Windows, NVIDIA, and AMD are trademarks of their respective owners.",
   },
-  boundary: "The preview could not be shown. The download below is still available.",
+  boundary: "The browser preview could not be shown. The Windows installer is still available below.",
 };
-
-export const copy: Record<Lang, Copy> = { es, en };

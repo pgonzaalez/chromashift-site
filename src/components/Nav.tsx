@@ -1,5 +1,4 @@
 import { IconMoon, IconSun, LogoMark } from "./Icons.tsx";
-import type { Lang } from "../lib/lang.ts";
 import { REPO_PAGE } from "../lib/release.ts";
 import { usePreferences } from "../usePreferences.ts";
 
@@ -10,7 +9,7 @@ const links = [
 ] as const;
 
 export function Nav() {
-  const { lang, theme, t, setLang, toggleTheme } = usePreferences();
+  const { theme, t, toggleTheme } = usePreferences();
 
   return (
     <header className="sticky top-0 z-40 border-b border-black/10 bg-[#f5f5f7]/75 backdrop-blur-xl dark:border-white/10 dark:bg-[#050506]/70">
@@ -42,30 +41,6 @@ export function Nav() {
         </div>
 
         <div className="ml-auto flex items-center gap-2 md:ml-3">
-          <div
-            className="flex rounded-full bg-black/[0.06] p-0.5 dark:bg-white/10"
-            role="group"
-            aria-label={t.nav.language}
-          >
-            {(["es", "en"] as const satisfies readonly Lang[]).map((code) => {
-              const selected = lang === code;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setLang(code)}
-                  className={`min-w-10 rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition ${
-                    selected
-                      ? "bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.16)]"
-                      : "text-black/60 hover:text-black dark:text-white/65 dark:hover:text-white"
-                  }`}
-                >
-                  {code.toUpperCase()}
-                </button>
-              );
-            })}
-          </div>
           <button
             type="button"
             onClick={toggleTheme}
