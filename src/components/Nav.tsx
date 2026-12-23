@@ -16,7 +16,7 @@ export function Nav() {
       <nav className="mx-auto max-w-[1120px] px-5 md:px-6" aria-label={t.nav.home}>
         <div className="flex h-16 items-center gap-3">
         <a href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight">
-          <LogoMark className="size-8" />
+          <img src="/ChromaShift.png" alt={t.nav.home} className="h-15 w-auto" />
           ChromaShift
         </a>
 
